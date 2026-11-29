@@ -79,7 +79,7 @@ services:
       - "127.0.0.1:8025:8025"
 
   db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     entrypoint: ["/bin/sh", "/usr/local/bin/travel-postgres-layout-guard.sh"]
     command: ["postgres"]
     restart: always
