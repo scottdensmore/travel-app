@@ -177,7 +177,7 @@ const TravelGuideForm: React.FC = () => {
           />
           {coverImage && (
             <div className="mb-4">
-              <Image src={coverImage} alt="Cover Preview" width={320} height={180} unoptimized className="max-w-xs h-auto rounded shadow" />
+              <Image src={coverImage} alt="Cover Preview" width={320} height={180} unoptimized className="max-w-xs h-auto rounded shadow-sm" />
               <button
                 type="button"
                 data-testid="remove-cover-image"

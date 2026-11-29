@@ -1,13 +1,11 @@
 import { cn } from '@/lib/utils'
 
-// These are Tailwind 3 utilities. tailwind-merge 3 targets Tailwind 4 and leaves
-// both legacy bg-gradient-to-* and bg-none in the output, making conflict
-// resolution depend on stylesheet order instead of the caller's override.
-describe('cn with the supported Tailwind 3 utilities', () => {
+// Tailwind 4 replaced bg-gradient-to-* with bg-linear-to-*, matching tailwind-merge 3.
+describe('cn with the supported Tailwind 4 utilities', () => {
   it.each([
-    ['bg-gradient-to-r bg-none', 'bg-none'],
-    ['hover:bg-gradient-to-r hover:bg-none', 'hover:bg-none'],
-    ['md:bg-gradient-to-r md:bg-none', 'md:bg-none'],
+    ['bg-linear-to-r bg-none', 'bg-none'],
+    ['hover:bg-linear-to-r hover:bg-none', 'hover:bg-none'],
+    ['md:bg-linear-to-r md:bg-none', 'md:bg-none'],
     ['bg-[url(/plane.svg)] bg-none', 'bg-none'],
     ['px-2 px-4', 'px-4'],
     ['px-2 py-1 p-4', 'p-4'],

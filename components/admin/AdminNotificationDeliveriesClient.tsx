@@ -412,7 +412,7 @@ export default function AdminNotificationDeliveriesClient({
                                                     onClick={() => handleRetry(del.id)}
                                                     disabled={isRetrying}
                                                     aria-label={`Retry delivery ${del.id}`}
-                                                    className="px-3 py-1 bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white text-xs font-bold rounded shadow transition-all"
+                                                    className="px-3 py-1 bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white text-xs font-bold rounded shadow-sm transition-all"
                                                 >
                                                     {isRetrying ? 'Retrying...' : 'Retry'}
                                                 </button>
