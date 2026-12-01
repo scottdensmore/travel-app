@@ -10,15 +10,22 @@ check_layout() {
     if [ -e "$volume_root/PG_VERSION" ] || [ -e "$volume_root/data/PG_VERSION" ]; then
         printf '%s\n' \
             "Legacy PostgreSQL data layout detected. Refusing to initialize or migrate it." \
-            "Preserve the existing volume and validate an upgrade or restore into a separate PostgreSQL 18 volume." \
-            "See docs/postgres18-volume-layout.md before changing data." >&2
+            "Preserve the existing volume and validate an upgrade or restore into a separate PostgreSQL 19 volume." \
+            "See docs/postgres19-volume-layout.md before changing data." >&2
         return 1
     fi
-    if [ -f "$volume_root/18/docker/PG_VERSION" ]; then
+    if [ -e "$volume_root/18/docker/PG_VERSION" ]; then
+        printf '%s\n' \
+            "Previous PostgreSQL 18 cluster detected. Refusing to initialize or migrate it." \
+            "Preserve the existing volume and validate an upgrade or restore into a separate PostgreSQL 19 volume." \
+            "See docs/postgres19-volume-layout.md before changing data." >&2
+        return 1
+    fi
+    if [ -f "$volume_root/19/docker/PG_VERSION" ]; then
         version=""
-        IFS= read -r version < "$volume_root/18/docker/PG_VERSION" || true
-        if [ "$version" != "18" ]; then
-            printf '%s\n' "The target directory is not a PostgreSQL 18 cluster; refusing startup." >&2
+        IFS= read -r version < "$volume_root/19/docker/PG_VERSION" || true
+        if [ "$version" != "19" ]; then
+            printf '%s\n' "The target directory is not a PostgreSQL 19 cluster; refusing startup." >&2
             return 1
         fi
         return 0
@@ -31,7 +38,7 @@ check_layout() {
     done
     if [ "${TRAVEL_POSTGRES_ALLOW_NEW_CLUSTER:-false}" != "true" ]; then
         printf '%s\n' \
-            "No PostgreSQL 18 cluster found. Refusing to silently initialize an empty database." \
+            "No PostgreSQL 19 cluster found. Refusing to silently initialize an empty database." \
             "Locate and preserve existing data first. Only a verified new installation may set TRAVEL_POSTGRES_ALLOW_NEW_CLUSTER=true." >&2
         return 1
     fi
