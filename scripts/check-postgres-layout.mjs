@@ -34,18 +34,18 @@ test("refuses silent initialization of an empty volume", () => volume([], (root)
   const result = check(root);
   assert.equal(result.status, 1);
   assert.match(result.stderr, /Refusing to silently initialize/);
-  assert.equal(existsSync(join(root, "18")), false);
+  assert.equal(existsSync(join(root, "19")), false);
 }));
 
 test("allows an explicitly confirmed new empty volume without creating data", () => volume([], (root) => {
   const result = checkWith(true, root);
   assert.equal(result.status, 0, result.stderr);
   assert.equal(result.stdout, "");
-  assert.equal(existsSync(join(root, "18")), false);
+  assert.equal(existsSync(join(root, "19")), false);
 }));
 
-test("accepts the PostgreSQL 18 version-specific layout", () => volume([
-  ["18/docker/PG_VERSION", "18\n"], ["18/docker/base/fixture", "synthetic database bytes"],
+test("accepts the PostgreSQL 19 version-specific layout", () => volume([
+  ["19/docker/PG_VERSION", "19\n"], ["19/docker/base/fixture", "synthetic database bytes"],
 ], (root) => assert.equal(check(root).status, 0)));
 
 test("refuses legacy cluster files at the volume root", () => volume([
@@ -55,15 +55,29 @@ test("refuses legacy cluster files at the volume root", () => volume([
   assert.equal(result.status, 1);
   assert.match(result.stderr, /Legacy PostgreSQL data layout detected/);
   assert.match(result.stderr, /Preserve the existing volume/);
-  assert.equal(existsSync(join(root, "18")), false);
+  assert.equal(existsSync(join(root, "19")), false);
 }));
 
 test("refuses the pre-18 data subdirectory layout", () => volume([
   ["data/PG_VERSION", "15\n"], ["data/base/fixture", "synthetic database bytes"],
 ], (root) => assert.equal(check(root).status, 1)));
 
-test("refuses a mixed legacy and PostgreSQL 18 volume", () => volume([
-  ["PG_VERSION", "15\n"], ["18/docker/PG_VERSION", "18\n"],
+test("refuses a previous PostgreSQL 18 cluster layout", () => volume([
+  ["18/docker/PG_VERSION", "18\n"], ["18/docker/base/fixture", "synthetic database bytes"],
+], (root) => {
+  const result = check(root);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Previous PostgreSQL 18 cluster detected/);
+  assert.match(result.stderr, /Preserve the existing volume/);
+  assert.equal(existsSync(join(root, "19")), false);
+}));
+
+test("refuses a mixed legacy and PostgreSQL 19 volume", () => volume([
+  ["PG_VERSION", "15\n"], ["19/docker/PG_VERSION", "19\n"],
+], (root) => assert.equal(check(root).status, 1)));
+
+test("refuses a mixed PostgreSQL 18 and PostgreSQL 19 volume", () => volume([
+  ["18/docker/PG_VERSION", "18\n"], ["19/docker/PG_VERSION", "19\n"],
 ], (root) => assert.equal(check(root).status, 1)));
 
 test("quotes paths containing spaces", () => volume([
@@ -85,8 +99,12 @@ test("new-cluster opt-in cannot bypass legacy data", () => volume([
   ["PG_VERSION", "15\n"],
 ], (root) => assert.equal(checkWith(true, root).status, 1)));
 
+test("new-cluster opt-in cannot bypass an existing PostgreSQL 18 cluster", () => volume([
+  ["18/docker/PG_VERSION", "18\n"],
+], (root) => assert.equal(checkWith(true, root).status, 1)));
+
 test("refuses a mismatched database version under the target path", () => volume([
-  ["18/docker/PG_VERSION", "15\n"],
+  ["19/docker/PG_VERSION", "18\n"],
 ], (root) => assert.equal(check(root).status, 1)));
 
 test("refuses unrecognized volume contents even with new-cluster opt-in", () => volume([
@@ -94,5 +112,5 @@ test("refuses unrecognized volume contents even with new-cluster opt-in", () => 
 ], (root) => assert.equal(checkWith(true, root).status, 1)));
 
 test("refuses incomplete target layouts without a version marker", () => volume([
-  ["18/docker/base/fixture", "synthetic database bytes"],
+  ["19/docker/base/fixture", "synthetic database bytes"],
 ], (root) => assert.equal(checkWith(true, root).status, 1)));
