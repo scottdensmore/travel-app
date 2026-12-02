@@ -50,7 +50,7 @@
     "@babel/preset-typescript": "^8.0.0",
     "@playwright/test": "^1.65.1",
     "@scottdensmore/deepmerge-safe": "https://raw.githubusercontent.com/scottdensmore/travel-app/ef0f359212229a2943088e05fd1967c12a3ee1ff/vendor/deepmerge-safe-1.0.0.tgz",
-    "@scottdensmore/minimatch-compat": "https://raw.githubusercontent.com/scottdensmore/my-first-commit/c0e4d986ea9c65a23fce7c26da3986fedd53f385/vendor/minimatch-compat-1.0.0.tgz",
+    "@scottdensmore/minimatch-compat": "https://raw.githubusercontent.com/scottdensmore/my-first-commit/5ee9ae3f59d557b18dbfc92b97df610a28e7b243/vendor/minimatch-compat-1.0.1.tgz",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.2",
@@ -96,13 +96,13 @@
     "postcss-selector-parser": "7.1.6",
     "js-yaml": "^4.1.1",
     "braces": "file:vendor/braces-3.0.4.tgz",
-    "minimatch": "11.0.1",
-    "glob": "14.0.2",
+    "minimatch": "11.0.10",
+    "glob": "14.0.7",
     "path-scurry": {
       ".": "3.0.0",
       "lru-cache": "11.5.3"
     },
-    "@isaacs/nonrecursive-glob-match": "1.0.3",
+    "@isaacs/nonrecursive-glob-match": "1.1.0",
     "eslint-plugin-import": {
       "minimatch": "$@scottdensmore/minimatch-compat"
     },
