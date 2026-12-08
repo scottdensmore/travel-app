@@ -58,18 +58,33 @@ describe('NextStatusChart', () => {
     expect(errorSpy).not.toHaveBeenCalled();
   };
 
-  it('does not log a Recharts 0-dimension warning when container has zero dimensions', () => {
-    jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
-      width: 0,
-      height: 0,
+  const mockElementDimensions = (initialWidth: number, initialHeight: number) => {
+    let width = initialWidth;
+    let height = initialHeight;
+
+    jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(() => ({
+      width,
+      height,
       top: 0,
       left: 0,
-      bottom: 0,
-      right: 0,
+      bottom: height,
+      right: width,
       x: 0,
       y: 0,
       toJSON: () => {},
-    });
+    }));
+    // Recharts 3.11.3+ ResponsiveContainer reads content-box layout size via clientWidth/clientHeight.
+    jest.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => width);
+    jest.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(() => height);
+
+    return (nextWidth: number, nextHeight: number) => {
+      width = nextWidth;
+      height = nextHeight;
+    };
+  };
+
+  it('does not log a Recharts 0-dimension warning when container has zero dimensions', () => {
+    mockElementDimensions(0, 0);
 
     const { container } = render(<NextStatusChart points={1300} />);
 
@@ -88,17 +103,7 @@ describe('NextStatusChart', () => {
   });
 
   it('mounts and renders chart elements without warning when container has positive dimensions', () => {
-    jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
-      width: 300,
-      height: 300,
-      top: 0,
-      left: 0,
-      bottom: 300,
-      right: 300,
-      x: 0,
-      y: 0,
-      toJSON: () => {},
-    });
+    mockElementDimensions(300, 300);
 
     const { container } = render(<NextStatusChart points={1300} />);
 
@@ -122,19 +127,7 @@ describe('NextStatusChart', () => {
   });
 
   it('transitions from zero dimensions to positive dimensions when ResizeObserver fires', () => {
-    const rectSpy = jest
-      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
-      .mockReturnValue({
-        width: 0,
-        height: 0,
-        top: 0,
-        left: 0,
-        bottom: 0,
-        right: 0,
-        x: 0,
-        y: 0,
-        toJSON: () => {},
-      });
+    const setDimensions = mockElementDimensions(0, 0);
 
     const { container } = render(<NextStatusChart points={1300} />);
 
@@ -142,17 +135,7 @@ describe('NextStatusChart', () => {
     expect(container.querySelector('.recharts-surface')).not.toBeInTheDocument();
 
     // Simulate ResizeObserver reporting non-zero dimensions
-    rectSpy.mockReturnValue({
-      width: 350,
-      height: 350,
-      top: 0,
-      left: 0,
-      bottom: 350,
-      right: 350,
-      x: 0,
-      y: 0,
-      toJSON: () => {},
-    });
+    setDimensions(350, 350);
 
     act(() => {
       resizeObserverInstances.forEach((observer) => {
@@ -189,17 +172,7 @@ describe('NextStatusChart', () => {
   });
 
   it('cleans up ResizeObserver on unmount', () => {
-    jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
-      width: 300,
-      height: 300,
-      top: 0,
-      left: 0,
-      bottom: 300,
-      right: 300,
-      x: 0,
-      y: 0,
-      toJSON: () => {},
-    });
+    mockElementDimensions(300, 300);
 
     const { unmount } = render(<NextStatusChart points={1300} />);
     const chartObserver = resizeObserverInstances[0];
@@ -211,17 +184,7 @@ describe('NextStatusChart', () => {
   });
 
   it('displays platinum status reached message when points reach 10000', () => {
-    jest.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({
-      width: 300,
-      height: 300,
-      top: 0,
-      left: 0,
-      bottom: 300,
-      right: 300,
-      x: 0,
-      y: 0,
-      toJSON: () => {},
-    });
+    mockElementDimensions(300, 300);
 
     render(<NextStatusChart points={10000} />);
 
