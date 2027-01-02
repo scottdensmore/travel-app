@@ -94,7 +94,7 @@ Install the locked dependencies:
 
 ```bash
 npm ci
-npx prisma generate
+npx prisma7 generate
 ```
 
 ### Full Compose stack
@@ -117,8 +117,8 @@ To run Next.js on the host while keeping its backing services in Compose:
 
 ```bash
 docker compose up -d db mailpit
-npx prisma migrate deploy
-npx prisma db seed
+npx prisma7 migrate deploy
+npx prisma7 db seed
 npm run dev
 ```
 

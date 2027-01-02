@@ -101,12 +101,12 @@ describe('Continuous Verification CI Workflow (.github/workflows/ci.yml)', () =>
             expect(setupNodeStep?.with?.cache).toBe('npm');
         });
 
-        it('runs npm ci, npx prisma generate, npx tsc --noEmit, npm run lint, and npm run test:unit', () => {
+        it('runs npm ci, npx prisma7 generate, npx tsc --noEmit, npm run lint, and npm run test:unit', () => {
             const steps = verifyJob.steps ?? [];
             const runCommands = steps.map(s => s.run).filter((cmd): cmd is string => Boolean(cmd));
 
             expect(runCommands.some(cmd => cmd.includes('npm ci'))).toBe(true);
-            expect(runCommands.some(cmd => cmd.includes('npx prisma generate'))).toBe(true);
+            expect(runCommands.some(cmd => cmd.includes('npx prisma7 generate'))).toBe(true);
             expect(runCommands.some(cmd => cmd.includes('npx tsc --noEmit'))).toBe(true);
             expect(runCommands.some(cmd => cmd.includes('npm run lint'))).toBe(true);
             expect(runCommands.some(cmd => cmd.includes('npm run test:unit'))).toBe(true);
@@ -192,8 +192,8 @@ describe('Continuous Verification CI Workflow (.github/workflows/ci.yml)', () =>
             const steps = databaseJob.steps ?? [];
             const runCommands = steps.map(s => s.run).filter((cmd): cmd is string => Boolean(cmd));
 
-            expect(runCommands.some(cmd => cmd.includes('npx prisma migrate deploy'))).toBe(true);
-            expect(runCommands.some(cmd => cmd.includes('npx prisma db seed'))).toBe(true);
+            expect(runCommands.some(cmd => cmd.includes('npx prisma7 migrate deploy'))).toBe(true);
+            expect(runCommands.some(cmd => cmd.includes('npx prisma7 db seed'))).toBe(true);
             expect(runCommands.some(cmd => cmd.includes('npm run test:database'))).toBe(true);
         });
     });

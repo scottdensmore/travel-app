@@ -79,7 +79,7 @@ async function leaveARowInEveryTrackedTable(): Promise<string> {
     });
 
     const guide = await prisma.cityGuide.findFirst({ select: { id: true } });
-    if (!guide) throw new Error('This test needs a seeded city guide; run `npx prisma db seed`.');
+    if (!guide) throw new Error('This test needs a seeded city guide; run `npx prisma7 db seed`.');
 
     await prisma.review.create({
         data: { content: 'Left behind', rating: 5, userId: user.id, cityGuideId: guide.id },

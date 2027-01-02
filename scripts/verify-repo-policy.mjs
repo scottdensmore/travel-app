@@ -143,7 +143,7 @@ function checkDependencySeparation(packageJson, violations) {
         if (name.startsWith('@types/')) return true;
         if (name.startsWith('eslint') || name.startsWith('@eslint/')) return true;
         if (name.startsWith('jest') || name.startsWith('@jest/')) return true;
-        if (name === 'prisma') return true; // Prisma CLI belongs in devDependencies; @prisma/client is runtime
+        if (name === 'prisma' || name === '@prisma/prisma7') return true; // Prisma CLI belongs in devDependencies; @prisma/client is runtime
         if (name === 'tailwindcss' || name.startsWith('tailwindcss-') || name.startsWith('@tailwindcss/')) return true;
         if (name === 'ts-node' || name === 'typescript') return true;
         if (name === 'prettier' || name.startsWith('prettier-')) return true;
