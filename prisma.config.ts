@@ -1,5 +1,5 @@
 import { config } from 'dotenv';
-import { defineConfig } from 'prisma/config';
+import { defineConfig } from '@prisma/prisma7/config';
 
 // Prisma 7 no longer loads .env or package.json's seed command implicitly.
 // Environment variables supplied by CI/deployment continue to take precedence.

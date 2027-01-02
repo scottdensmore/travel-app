@@ -49,6 +49,7 @@
     "@babel/preset-react": "^8.1.5",
     "@babel/preset-typescript": "^8.1.8",
     "@playwright/test": "^1.66.1",
+    "@prisma/prisma7": "^7.10.1",
     "@scottdensmore/deepmerge-safe": "https://raw.githubusercontent.com/scottdensmore/travel-app/ef0f359212229a2943088e05fd1967c12a3ee1ff/vendor/deepmerge-safe-1.0.0.tgz",
     "@scottdensmore/minimatch-compat": "https://raw.githubusercontent.com/scottdensmore/my-first-commit/b503e608bb6ae283fa21e513f9d61714e6c8123b/vendor/minimatch-compat-1.0.2.tgz",
     "@tailwindcss/postcss": "^4.3.5",
@@ -68,7 +69,6 @@
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "postcss": "^8.5.18",
-    "prisma": "^7.10.1",
     "tailwindcss": "^4.3.5",
     "ts-node": "^10.9.2",
     "typescript": "npm:@typescript/typescript6@^6.0.2"

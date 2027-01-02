@@ -29,7 +29,7 @@ jobs:
         run: npm ci
 
       - name: Generate Prisma client
-        run: npx prisma generate
+        run: npx prisma7 generate
 
       - name: Typecheck
         run: npx tsc --noEmit
@@ -134,13 +134,13 @@ jobs:
         run: npm ci
 
       - name: Run migrations
-        run: npx prisma migrate deploy
+        run: npx prisma7 migrate deploy
 
       - name: Generate Prisma client
-        run: npx prisma generate
+        run: npx prisma7 generate
 
       - name: Seed database
-        run: npx prisma db seed
+        run: npx prisma7 db seed
 
       - name: Run database tests
         run: npm run test:database
